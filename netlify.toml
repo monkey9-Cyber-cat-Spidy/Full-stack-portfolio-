@@ -10,7 +10,7 @@
 [build.environment]
   NODE_VERSION = "18"
 
-# Form settings
+# Form settings - Netlify Forms
 [forms]
   # Enable Netlify Forms
   enabled = true
