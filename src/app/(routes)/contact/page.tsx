@@ -1,11 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 
 export default function ContactPage() {
   const [loading, setLoading] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -34,10 +39,25 @@ export default function ContactPage() {
     }
   }
 
+  if (!mounted) {
+    return (
+      <div className="max-w-xl mx-auto px-6 sm:px-10 py-16">
+        <h1 className="text-3xl font-semibold text-primary">Contact</h1>
+        <p className="mt-2 text-foreground/80">Send me a message and I&apos;ll reply by email.</p>
+        <div className="mt-8 space-y-4 glass p-6 rounded-[var(--radius)] animate-pulse">
+          <div className="h-12 bg-white/10 rounded-md"></div>
+          <div className="h-12 bg-white/10 rounded-md"></div>
+          <div className="h-32 bg-white/10 rounded-md"></div>
+          <div className="h-12 bg-white/10 rounded-md"></div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="max-w-xl mx-auto px-6 sm:px-10 py-16">
       <h1 className="text-3xl font-semibold text-primary">Contact</h1>
-      <p className="mt-2 text-foreground/80">Send me a message and I’ll reply by email.</p>
+      <p className="mt-2 text-foreground/80">Send me a message and I&apos;ll reply by email.</p>
 
       <form 
         name="contact" 
@@ -62,6 +82,7 @@ export default function ContactPage() {
           name="name" 
           placeholder="Your name" 
           required 
+          suppressHydrationWarning
           className="w-full rounded-md bg-black/20 border border-white/10 px-4 py-3 outline-none focus:border-accent" 
         />
         <input 
@@ -69,6 +90,7 @@ export default function ContactPage() {
           name="email" 
           placeholder="you@example.com" 
           required 
+          suppressHydrationWarning
           className="w-full rounded-md bg-black/20 border border-white/10 px-4 py-3 outline-none focus:border-accent" 
         />
         <textarea 
@@ -76,9 +98,10 @@ export default function ContactPage() {
           placeholder="Your message" 
           rows={5} 
           required 
+          suppressHydrationWarning
           className="w-full rounded-md bg-black/20 border border-white/10 px-4 py-3 outline-none focus:border-accent" 
         />
-        <Button type="submit" disabled={loading}>
+        <Button type="submit" disabled={loading} suppressHydrationWarning>
           {loading ? "Sending..." : "Send Message"}
         </Button>
       </form>
