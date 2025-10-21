@@ -1,26 +1,87 @@
 @import "tailwindcss";
 
+/* Design Tokens */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Luxury Dark Palette (HSL) */
+  --bg: hsl(240 15% 2%);
+  --fg: hsl(220 8% 94%);
+  --primary: hsl(220 15% 88%);
+  --secondary: hsl(275 60% 45%);
+  --accent: hsl(275 70% 55%);
+  --muted: hsl(240 18% 6%);
+  --card: hsl(245 20% 3%);
+
+  /* Shadows / Radii */
+  --shadow-lg: 0 10px 25px rgba(0,0,0,.55), 0 6px 10px rgba(0,0,0,.35);
+  --shadow-xl: 0 30px 60px rgba(0,0,0,.65), 0 18px 30px rgba(0,0,0,.45);
+  --radius: 14px;
+
+  /* Fonts (next/font variables) */
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-cutive-mono);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-cutive-mono);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg: hsl(240 15% 2%);
+    --fg: hsl(220 8% 94%);
   }
 }
 
+html, body {
+  height: 100%;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* Visual Effects */
+.glass {
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.06) 0%,
+    rgba(255,255,255,0.02) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.lux-shadow { box-shadow: var(--shadow-lg); }
+.lux-shadow-xl { box-shadow: var(--shadow-xl); }
+
+.neon {
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.5), 0 0 40px rgba(168, 85, 247, 0.35);
+}
+
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 0%, rgba(255,255,255,0.08) 45%, transparent 60%);
+  transform: translateX(-100%);
+  animation: shimmer 2.4s infinite;
+}
+
+@keyframes shimmer {
+  to { transform: translateX(100%); }
 }
