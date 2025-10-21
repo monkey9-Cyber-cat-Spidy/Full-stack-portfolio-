@@ -7,7 +7,7 @@ interface SimpleStarsProps {
 
 export function SimpleStars({ className = '' }: SimpleStarsProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const animationRef = useRef<number>();
+  const animationRef = useRef<number>(0);
 
   useEffect(() => {
     const canvas = canvasRef.current;

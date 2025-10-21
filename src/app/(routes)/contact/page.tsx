@@ -17,11 +17,11 @@ export default function ContactPage() {
       const response = await fetch("/", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(formData as any).toString(),
+      body: new URLSearchParams(formData as unknown as Record<string, string>).toString(),
       });
       
       if (response.ok) {
-        toast.success("Message sent successfully! I'll get back to you soon.");
+        toast.success("Message sent successfully! I&apos;ll get back to you soon.");
         form.reset();
       } else {
         throw new Error("Failed to send message");
@@ -54,7 +54,7 @@ export default function ContactPage() {
         {/* Honeypot field for spam protection */}
         <div style={{ display: 'none' }}>
           <label>
-            Don't fill this out if you're human: <input name="bot-field" />
+            Don&apos;t fill this out if you&apos;re human: <input name="bot-field" />
           </label>
         </div>
         

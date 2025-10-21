@@ -22,8 +22,8 @@ export function TextScramble({
   onComplete,
 }: TextScrambleProps) {
   const [displayText, setDisplayText] = useState("");
-  const frameRequest = useRef<number>();
-  const resolveRef = useRef<() => void>();
+  const frameRequest = useRef<number>(0);
+  const resolveRef = useRef<(() => void) | undefined>(undefined);
 
   useEffect(() => {
     if (!trigger) return;
@@ -207,7 +207,7 @@ export function ScrambleTypewriter({
 }: ScrambleTypewriterProps) {
   const [displayText, setDisplayText] = useState("");
   const [currentLength, setCurrentLength] = useState(0);
-  const frameRef = useRef<number>();
+  const frameRef = useRef<number>(0);
   
   useEffect(() => {
     let scrambleFrame = 0;
@@ -255,8 +255,6 @@ export function ScrambleTypewriter({
 interface HoverScrambleProps {
   text: string;
   className?: string;
-  speed?: number;
-  scrambleSpeed?: number;
   characters?: string;
   resetOnLeave?: boolean;
 }
@@ -264,15 +262,13 @@ interface HoverScrambleProps {
 export function HoverScramble({
   text,
   className = "",
-  speed = 30,
-  scrambleSpeed = 15,
   characters = "!<>-_\\/[]{}—=+*^?#________",
   resetOnLeave = true,
 }: HoverScrambleProps) {
   const [displayText, setDisplayText] = useState(text);
   const [isAnimating, setIsAnimating] = useState(false);
-  const frameRequest = useRef<number>();
-  const timeoutRef = useRef<NodeJS.Timeout>();
+  const frameRequest = useRef<number>(0);
+  const timeoutRef = useRef<NodeJS.Timeout | undefined>(undefined);
 
   const scrambleText = () => {
     if (isAnimating) return;

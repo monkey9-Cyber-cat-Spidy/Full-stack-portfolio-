@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { socials, hero, featured, tech, links, experience, certifications } from "@/data/site-data";
-import { TextScramble, TextScrambleSequence, HoverScramble } from "@/components/ui/text-scramble";
+import { HoverScramble } from "@/components/ui/text-scramble";
 
 // Debug logging
 console.log('Data check:', { socials: socials.length, tech: tech.length, featured: featured.length, experience: experience.length, certifications: certifications.length });
@@ -93,8 +93,8 @@ export default function Home() {
               </h2>
               <div className="space-y-4 text-foreground/80 leading-relaxed">
                 <p>
-                  I'm {hero.title.split(' ').slice(-1)[0]}, a passionate full-stack developer currently pursuing Computer Science 
-                  at Maharajah's Autonomous College with an impressive 8.64 CGPA.
+                  I&apos;m {hero.title.split(' ').slice(-1)[0]}, a passionate full-stack developer currently pursuing Computer Science 
+                  at Maharajah&apos;s Autonomous College with an impressive 8.64 CGPA.
                 </p>
                 <p>
                   My journey in technology spans from cybersecurity to modern web development, 
@@ -102,12 +102,12 @@ export default function Home() {
                   like React, Next.js, Python, and TypeScript.
                 </p>
                 <p>
-                  Currently working as a Full Stack Developer Intern at ClientUra, I've successfully 
+                  Currently working as a Full Stack Developer Intern at ClientUra, I&apos;ve successfully 
                   delivered multiple projects including AI-powered resume builders, real-time chat applications, 
                   and comprehensive Android app collections.
                 </p>
                 <p>
-                  When I'm not coding, I'm exploring the latest in cybersecurity, contributing to open-source 
+                  When I&apos;m not coding, I&apos;m exploring the latest in cybersecurity, contributing to open-source 
                   projects, or sharing knowledge through tech blogging and mentorship.
                 </p>
               </div>
@@ -134,8 +134,6 @@ export default function Home() {
           <h2 className="text-2xl sm:text-3xl font-semibold text-primary mb-8">
             <HoverScramble 
               text="Technical Skills"
-              speed={1.5}
-              scrambleSpeed={10}
               className="transition-colors hover:text-secondary"
             />
           </h2>
@@ -145,8 +143,6 @@ export default function Home() {
                 <h3 className="text-xl font-semibold text-primary">
                   <HoverScramble 
                     text={t.title}
-                    speed={1.5}
-                    scrambleSpeed={8}
                     className="transition-colors hover:text-accent"
                   />
                 </h3>
@@ -169,8 +165,6 @@ export default function Home() {
           <h2 className="text-2xl sm:text-3xl font-semibold text-primary">
             <HoverScramble 
               text="Featured Projects"
-              speed={1.5}
-              scrambleSpeed={10}
               className="transition-colors hover:text-secondary"
             />
           </h2>
@@ -180,8 +174,6 @@ export default function Home() {
                 <h3 className="text-lg font-semibold text-foreground group-hover:text-accent transition-colors">
                   <HoverScramble 
                     text={p.title}
-                    speed={1}
-                    scrambleSpeed={6}
                     className="transition-colors group-hover:text-accent"
                   />
                 </h3>
@@ -198,8 +190,6 @@ export default function Home() {
           <h2 className="text-2xl sm:text-3xl font-semibold text-primary mb-8">
             <HoverScramble 
               text="Work Experience"
-              speed={1.5}
-              scrambleSpeed={10}
               className="transition-colors hover:text-secondary"
             />
           </h2>
@@ -233,8 +223,6 @@ export default function Home() {
           <h2 className="text-2xl sm:text-3xl font-semibold text-primary mb-8">
             <HoverScramble 
               text="Certifications & Achievements"
-              speed={1}
-              scrambleSpeed={8}
               className="transition-colors hover:text-secondary"
             />
           </h2>
@@ -269,12 +257,10 @@ export default function Home() {
           <h2 className="text-2xl sm:text-3xl font-semibold text-primary">
             <HoverScramble 
               text="Get In Touch"
-              speed={2}
-              scrambleSpeed={12}
               className="transition-colors hover:text-secondary"
             />
           </h2>
-          <p className="mt-2 text-foreground/80">Have an idea, role, or collaboration? Let's talk.</p>
+          <p className="mt-2 text-foreground/80">Have an idea, role, or collaboration? Let&apos;s talk.</p>
           <div className="mt-6 flex gap-3 flex-wrap">
             <Link href="/contact" className="px-5 py-3 rounded-lg bg-secondary text-white neon">Contact Form</Link>
             <a href={links.portfolio} target="_blank" className="px-5 py-3 rounded-lg bg-card text-primary border border-white/10">Old Portfolio</a>

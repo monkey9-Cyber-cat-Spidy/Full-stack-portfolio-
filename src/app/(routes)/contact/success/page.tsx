@@ -25,7 +25,7 @@ export default function ContactSuccessPage() {
         </h1>
         
         <p className="text-foreground/80 mb-6">
-          Thank you for reaching out! I've received your message and will get back to you as soon as possible.
+          Thank you for reaching out! I&apos;ve received your message and will get back to you as soon as possible.
         </p>
         
         <Link 
